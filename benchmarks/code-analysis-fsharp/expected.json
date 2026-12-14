@@ -1,0 +1,340 @@
+{
+  "environment": {
+    "dotnetSdk": "10.0.116",
+    "node": "v22.23.5",
+    "platform": "linux-x64"
+  },
+  "projects": {
+    "Argu": {
+      "commit": "8dcad5bab1f49dd1eaac77ef9895daa0c9ca5744",
+      "measured": {
+        "files": 28,
+        "roles": {
+          "source": 22,
+          "test": 6
+        },
+        "lines": 5608,
+        "projects": 8,
+        "testProjects": 1,
+        "modules": 7,
+        "moduleEdges": 6,
+        "dependencies": 88,
+        "externalNamespaces": 38,
+        "functions": 534,
+        "maxComplexity": 66,
+        "maxNesting": 6,
+        "symbolUses": 13928,
+        "typeErrors": 584,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 10,
+          "complexity/function:warning": 4,
+          "coupling/concentration:warning": 1,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "3dd81d237f9772cbc6cfc00c9ca1daa2ba98281719bdab16867a24885ff5f5de",
+        "findingsDigest": "5a1bedb7e6da2c62f1c381ba1afa82140d6f4b6435af08dc54d1a8532c68332f"
+      }
+    },
+    "Giraffe": {
+      "commit": "9cc0ae3d3ad153eac29299bc42d0ba1974ded138",
+      "measured": {
+        "files": 46,
+        "roles": {
+          "source": 27,
+          "test": 19
+        },
+        "lines": 14109,
+        "projects": 7,
+        "testProjects": 1,
+        "modules": 6,
+        "moduleEdges": 5,
+        "dependencies": 135,
+        "externalNamespaces": 284,
+        "functions": 838,
+        "maxComplexity": 31,
+        "maxNesting": 5,
+        "symbolUses": 20532,
+        "typeErrors": 3624,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 2,
+          "complexity/function:warning": 1,
+          "coupling/concentration:warning": 1,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "fb6fdeec8dd5c4a2df70e5daf3385677f06ecd30104e0a11a955dd8afaefa967",
+        "findingsDigest": "4ccc67e2174fc6a5ccfcea85caa4cc4e455ee7f8ae32f10a60063efb2fb954c1"
+      }
+    },
+    "Thoth.Json": {
+      "commit": "1c6fe75848d4c6f35441d36582c0ac22a33ab736",
+      "measured": {
+        "files": 54,
+        "roles": {
+          "source": 41,
+          "test": 13
+        },
+        "lines": 29259,
+        "projects": 16,
+        "testProjects": 1,
+        "modules": 15,
+        "moduleEdges": 16,
+        "dependencies": 145,
+        "externalNamespaces": 83,
+        "functions": 866,
+        "maxComplexity": 51,
+        "maxNesting": 6,
+        "symbolUses": 29108,
+        "typeErrors": 341,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 2,
+          "complexity/function:warning": 4,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 3,
+          "coupling/internal-leak:info": 2
+        },
+        "factsDigest": "ce3d026502acf340b0d40c65ea2c618c4c931daa47d331005b87edc035a06e9c",
+        "findingsDigest": "6bda2ae36b1e7d3dd174371a4abeb8e5285fe865bfa13cc1c0dbf8841a1c8358"
+      }
+    },
+    "Saturn": {
+      "commit": "4ae4d6126a6c7c0e91bded2ddbe1103030010c78",
+      "measured": {
+        "files": 53,
+        "roles": {
+          "generated": 1,
+          "source": 52
+        },
+        "lines": 7133,
+        "projects": 24,
+        "testProjects": 0,
+        "modules": 24,
+        "moduleEdges": 9,
+        "dependencies": 44,
+        "externalNamespaces": 181,
+        "functions": 579,
+        "maxComplexity": 43,
+        "maxNesting": 7,
+        "symbolUses": 10182,
+        "typeErrors": 1639,
+        "excluded": {
+          "not-in-a-project": 5
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 3,
+          "complexity/function:warning": 6,
+          "coupling/concentration:warning": 1,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "c39e7e1e9fd5f7bc39aa7f73bf86db32f23e36c4cffcebd7f482c894cebb8d8b",
+        "findingsDigest": "b530a331d24e61e0d82a9fbacbf98d81bb3262d29be0ff13f04fa7573c5f37d9"
+      }
+    },
+    "Expecto": {
+      "commit": "ead5230dfcae8dfdb7dfeaf4faf51eb98ba5d548",
+      "measured": {
+        "files": 40,
+        "roles": {
+          "source": 23,
+          "test": 17
+        },
+        "lines": 10133,
+        "projects": 15,
+        "testProjects": 6,
+        "modules": 8,
+        "moduleEdges": 7,
+        "dependencies": 123,
+        "externalNamespaces": 108,
+        "functions": 932,
+        "maxComplexity": 34,
+        "maxNesting": 7,
+        "symbolUses": 23491,
+        "typeErrors": 310,
+        "excluded": {
+          "not-in-a-project": 1
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 4,
+          "complexity/function:warning": 3,
+          "coupling/concentration:warning": 1,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "9650cc5ebf3cfd8d723719943beb6f36a945900fc26e3dcd4f271b2b5e841de9",
+        "findingsDigest": "51b84c9f940165cc94a735848e0f92e3011387ba9d54ed989f6265fe063917a8"
+      }
+    },
+    "FsUnit": {
+      "commit": "5451271b2a8a6ddbb134eb44c215b0f7a342bc58",
+      "measured": {
+        "files": 132,
+        "roles": {
+          "generated": 3,
+          "source": 2,
+          "test": 127
+        },
+        "lines": 6379,
+        "projects": 6,
+        "testProjects": 5,
+        "modules": 2,
+        "moduleEdges": 1,
+        "dependencies": 131,
+        "externalNamespaces": 122,
+        "functions": 1167,
+        "maxComplexity": 8,
+        "maxNesting": 3,
+        "symbolUses": 11705,
+        "typeErrors": 2474,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {},
+        "factsDigest": "69ccd89016988ec73bab55a474ab08b5f3744cab93f2186f197448010db043a3",
+        "findingsDigest": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      }
+    },
+    "Fantomas": {
+      "commit": "401a79d400563b26edb435ca94a22820ab0bbbfd",
+      "measured": {
+        "files": 185,
+        "roles": {
+          "generated": 3,
+          "source": 115,
+          "test": 67
+        },
+        "lines": 49806,
+        "projects": 13,
+        "testProjects": 5,
+        "modules": 8,
+        "moduleEdges": 7,
+        "dependencies": 504,
+        "externalNamespaces": 365,
+        "functions": 2522,
+        "maxComplexity": 171,
+        "maxNesting": 6,
+        "symbolUses": 87937,
+        "typeErrors": 8873,
+        "excluded": {
+          "not-in-a-project": 5977
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 20,
+          "complexity/function:warning": 15,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 4,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "7e0a41b78c7b0de1cabe323ac4f077780ef2c9dbeb33dfa5b22e16ca735a63e7",
+        "findingsDigest": "2ce1eda4ff739d5ec70601e2d119f5faf962b36f188e17d4fa2a2bea1190f3e5"
+      }
+    },
+    "FsAutoComplete": {
+      "commit": "ea644c1633eb9caab9c5548a5b6a2540ea0afc6e",
+      "measured": {
+        "files": 191,
+        "roles": {
+          "source": 141,
+          "test": 50
+        },
+        "lines": 55356,
+        "projects": 53,
+        "testProjects": 16,
+        "modules": 37,
+        "moduleEdges": 13,
+        "dependencies": 368,
+        "externalNamespaces": 454,
+        "functions": 2553,
+        "maxComplexity": 61,
+        "maxNesting": 6,
+        "symbolUses": 66873,
+        "typeErrors": 9402,
+        "excluded": {
+          "not-in-a-project": 161
+        },
+        "parseErrors": 2,
+        "findings": {
+          "complexity/function:info": 29,
+          "complexity/function:warning": 23,
+          "coupling/concentration:warning": 5,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "5dea7e13f37ee52c6d7504cccd8da0f0fcb0a2c3fd29b136623f6b6bba19830b",
+        "findingsDigest": "5b59b96a40cea4e1a23be0b71f69f1622ccd4219a558782a4b658db0a917aed8"
+      }
+    },
+    "Paket": {
+      "commit": "3cee2be9e5db68b0c945bfbee3afbb8186b98dc3",
+      "measured": {
+        "files": 259,
+        "roles": {
+          "generated": 1,
+          "source": 127,
+          "test": 131
+        },
+        "lines": 83744,
+        "projects": 34,
+        "testProjects": 4,
+        "modules": 21,
+        "moduleEdges": 3,
+        "dependencies": 1694,
+        "externalNamespaces": 593,
+        "functions": 4289,
+        "maxComplexity": 193,
+        "maxNesting": 12,
+        "symbolUses": 151758,
+        "typeErrors": 5536,
+        "excluded": {
+          "not-in-a-project": 16
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 63,
+          "complexity/function:warning": 51,
+          "coupling/concentration:warning": 9,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "84fc2800cef54dcbc0040dcc7668c4b858c999967f355c645b96366c17c789e9",
+        "findingsDigest": "cd97a9351c6831438b07244adb54bc4af096b11a300342245f5239080a72edae"
+      }
+    },
+    "FSharp.Data": {
+      "commit": "639c9c37cb80b9a94b2957b110fa6c3607dde7ce",
+      "measured": {
+        "files": 119,
+        "roles": {
+          "source": 63,
+          "test": 56
+        },
+        "lines": 38780,
+        "projects": 14,
+        "testProjects": 4,
+        "modules": 10,
+        "moduleEdges": 21,
+        "dependencies": 297,
+        "externalNamespaces": 431,
+        "functions": 2769,
+        "maxComplexity": 57,
+        "maxNesting": 8,
+        "symbolUses": 63543,
+        "typeErrors": 8673,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 29,
+          "complexity/function:warning": 15,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 4,
+          "coupling/internal-leak:info": 4
+        },
+        "factsDigest": "71e000b2531a6df3eb80fd067bce568fe7cea9d9bb297cd3f0bcb732ae47395b",
+        "findingsDigest": "15d3fe6f8c53fedab84e9ef1c27b6a68418ce28039f70ff1c4f7244076d982b5"
+      }
+    }
+  }
+}

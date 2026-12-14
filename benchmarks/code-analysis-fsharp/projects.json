@@ -1,0 +1,19 @@
+{
+  "note": "Public F# projects under permissive licences, each pinned to a commit. Nothing from them is stored here: run.mjs fetches each commit into a temporary directory, reads its source text and records measurements only.",
+  "projects": [
+    { "name": "Argu", "url": "https://github.com/fsprojects/Argu", "commit": "8dcad5bab1f49dd1eaac77ef9895daa0c9ca5744", "license": "MIT", "value": "Small library built on reflection over union types: a quick run with few package dependencies." },
+    { "name": "Giraffe", "url": "https://github.com/giraffe-fsharp/Giraffe", "commit": "9cc0ae3d3ad153eac29299bc42d0ba1974ded138", "license": "Apache-2.0", "value": "Web framework over ASP.NET Core, whose framework types are not loaded: shows what is left when most names are unresolved." },
+    { "name": "Thoth.Json", "url": "https://github.com/thoth-org/Thoth.Json", "commit": "1c6fe75848d4c6f35441d36582c0ac22a33ab736", "license": "MIT", "value": "One core shared by several runtime packages through linked files, with Fable-specific conditional code." },
+    { "name": "Saturn", "url": "https://github.com/SaturnFramework/Saturn", "commit": "4ae4d6126a6c7c0e91bded2ddbe1103030010c78", "license": "MIT", "value": "Computation-expression builders throughout, and many small sample projects." },
+    { "name": "Expecto", "url": "https://github.com/haf/expecto", "commit": "ead5230dfcae8dfdb7dfeaf4faf51eb98ba5d548", "license": "Apache-2.0", "value": "Test framework: the product must not be classified as tests, and its own tests must be." },
+    { "name": "FsUnit", "url": "https://github.com/fsprojects/FsUnit", "commit": "5451271b2a8a6ddbb134eb44c215b0f7a342bc58", "license": "MIT", "value": "The same sources built against three test frameworks: projects that differ only in packages." },
+    { "name": "Fantomas", "url": "https://github.com/fsprojects/fantomas", "commit": "401a79d400563b26edb435ca94a22820ab0bbbfd", "license": "Apache-2.0", "value": "Formatter with signature files beside implementations, very large pattern-matching functions, and thousands of F# files that are test data, not compiled sources." },
+    { "name": "FsAutoComplete", "url": "https://github.com/ionide/FsAutoComplete", "commit": "ea644c1633eb9caab9c5548a5b6a2540ea0afc6e", "license": "Apache-2.0", "value": "Language server with many test-case projects and a deep project-reference chain." },
+    { "name": "Paket", "url": "https://github.com/fsprojects/Paket", "commit": "3cee2be9e5db68b0c945bfbee3afbb8186b98dc3", "license": "MIT", "value": "Large application with long modules and the densest file-to-file dependencies in the set." },
+    { "name": "FSharp.Data", "url": "https://github.com/fsprojects/FSharp.Data", "commit": "639c9c37cb80b9a94b2957b110fa6c3607dde7ce", "license": "Apache-2.0", "value": "Type providers, which are not run, with design-time and runtime projects sharing files.", "slow": true }
+  ],
+  "notInTheSet": [
+    { "name": "FSharpPlus", "url": "https://github.com/fsprojects/FSharpPlus", "license": "Apache-2.0", "reason": "Type checking its statically resolved type parameters did not finish within 25 minutes." },
+    { "name": "FAKE", "url": "https://github.com/fsprojects/FAKE", "license": "Apache-2.0", "reason": "Did not finish within 8 minutes while another check was running; not yet timed alone." }
+  ]
+}
