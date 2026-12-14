@@ -70,6 +70,21 @@ see `src/test/kotlin`) is modeled without evaluating builds. See
 [Kotlin support and limitations](KOTLIN.md) for parser and resolution
 boundaries.
 
+## C#
+
+```sh
+node archify/bin/archify.mjs code-analysis check <dotnet-repository> --language cs --out out/cs --fail-on never
+```
+
+C# sources are bound by Roslyn in a helper that the .NET 10 SDK compiles on
+first use. The helper is given the captured source text and project files; the
+analyzed projects are never restored, built or run, and MSBuild is not
+evaluated. A dependency records that one file names a type or member another
+file declares, so partial types and members resolve to the file that declares
+them. NuGet package types are not loaded and stay unbound; the result counts
+them. C# is selected explicitly. See [C# scope and tooling](CSHARP.md) for
+project reading, modules and limits.
+
 ## Go
 
 ```sh

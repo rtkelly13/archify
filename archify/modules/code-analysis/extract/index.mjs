@@ -4,6 +4,7 @@ import * as javaAdapter from './java/index.mjs';
 import * as kotlinAdapter from './kotlin/index.mjs';
 import * as goAdapter from './go/index.mjs';
 import * as rustAdapter from './rust/index.mjs';
+import * as csAdapter from './cs/index.mjs';
 import * as cAdapter from './c/index.mjs';
 import * as cppAdapter from './cpp/index.mjs';
 import fs from 'node:fs';
@@ -11,7 +12,7 @@ import path from 'node:path';
 import { fail } from './shared/diagnostics.mjs';
 import { JAVA_BUILD_MARKERS, listFiles } from './shared/files.mjs';
 
-const INVENTORY_ADAPTERS = [tsAdapter, pyAdapter, javaAdapter, kotlinAdapter, goAdapter, rustAdapter];
+const INVENTORY_ADAPTERS = [tsAdapter, pyAdapter, javaAdapter, kotlinAdapter, goAdapter, rustAdapter, csAdapter];
 const ADAPTERS = [...INVENTORY_ADAPTERS, cAdapter, cppAdapter];
 
 export function selectAdapter(root, config, requested) {
