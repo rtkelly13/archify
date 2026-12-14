@@ -79,6 +79,7 @@
             "java",
             "go",
             "rust",
+            "cs",
             "c",
             "cpp"
           ]
@@ -1159,6 +1160,17 @@
     },
     "languageScope": {
       "oneOf": [
+        {
+          "type": "object",
+          "required": ["language", "projects", "binding", "excludedFiles", "limitations"],
+          "properties": {
+            "language": { "const": "cs" },
+            "projects": { "type": "array", "items": { "type": "object", "required": ["name", "directory", "test", "files", "namespaces"] } },
+            "binding": { "type": "object", "required": ["names", "unbound"], "description": "Simple names read, and those Roslyn could not bind: usually NuGet package types, which are not loaded." },
+            "excludedFiles": { "type": "array" },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
         {
           "type": "object",
           "additionalProperties": false,
