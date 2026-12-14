@@ -88,8 +88,8 @@ The source panel marks captured changes against the base commit: green gutters f
 
 If the architecture JSON changes or becomes unavailable after startup, the analysis request is rejected and the page asks you to regenerate the diagram. Restart with the updated JSON and open the new URL. The server never rewrites your input JSON or silently combines a new architecture with the previous diagram.
 
-JavaScript, TypeScript, Python, Java, Go, Rust, C#, C and C++ are selectable. Select one
-with `--language ts|py|java|go|rust|cs|c|cpp`; `ts` covers both JavaScript and TypeScript.
+JavaScript, TypeScript, Python, Java, Go, Rust, C#, F#, C and C++ are selectable. Select one
+with `--language ts|py|java|go|rust|cs|fs|c|cpp`; `ts` covers both JavaScript and TypeScript.
 Each run uses one adapter; the [language reference](LANGUAGE-REFERENCE.md) has example commands and limits. A JS/TS or Python tree that also holds `.java` files
 keeps its language unless its root has a Maven/Gradle build file (see the
 [upgrade note](JAVA.md)). Choose explicitly for a mixed-language root. Add
@@ -106,6 +106,7 @@ Language extraction has its own prerequisites:
 | `go` | Go 1.18+ and a root `go.mod`; see [Go scope and tooling](GO.md). |
 | `rust` | Cargo/rustc 1.71+, a root `Cargo.toml` and the locked helper dependencies; see [Rust scope and tooling](RUST.md). |
 | `cs` | .NET 10 SDK or later; the Roslyn helper is restored from NuGet on first use. Chosen explicitly; see [C# scope and tooling](CSHARP.md). |
+| `fs` | .NET 10 SDK or later; the F# helper's compiler service is restored from NuGet on first use. Chosen explicitly; see [F# scope and tooling](FSHARP.md). |
 | `c`, `cpp` | An existing `compile_commands.json`, Python clang bindings and libclang; see [C/C++ scope and tooling](C_CPP.md). |
 
 The Go and Rust adapters compile Archify's source helper, not the target

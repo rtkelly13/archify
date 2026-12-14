@@ -85,6 +85,21 @@ them. NuGet package types are not loaded and stay unbound; the result counts
 them. C# is selected explicitly. See [C# scope and tooling](CSHARP.md) for
 project reading, modules and limits.
 
+## F#
+
+```sh
+node archify/bin/archify.mjs code-analysis check <fsharp-repository> --language fs --out out/fs --fail-on never
+```
+
+F# sources are type-checked by the F# compiler service in a script that the
+.NET 10 SDK's F# Interactive runs. The script is given the captured source text
+and project files and serves them to the type checker from memory; the analyzed
+projects are never restored, built or run. A project is the files it lists, in
+compile order. A dependency records that one file names a module, type, case,
+function or member another file declares. NuGet package types are not loaded;
+the result counts the type errors that follow. F# is selected explicitly. See
+[F# scope and tooling](FSHARP.md) for project reading, modules and limits.
+
 ## Go
 
 ```sh

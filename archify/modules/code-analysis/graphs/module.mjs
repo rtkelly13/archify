@@ -17,7 +17,7 @@ export function buildModuleGraph(facts, config = {}) {
   const lang = facts.repository.language;
   const isTs = lang === 'ts';
   const packageLanguage = lang === 'java' || lang === 'kotlin' ? lang : null;
-  const countEager = lang !== 'java' && lang !== 'kotlin' && lang !== 'rust' && lang !== 'cs' && lang !== 'c' && lang !== 'cpp';
+  const countEager = lang !== 'java' && lang !== 'kotlin' && lang !== 'rust' && lang !== 'cs' && lang !== 'fs' && lang !== 'c' && lang !== 'cpp';
   const excluded = new Set(options.excludeRoles);
   const groupMatchers = Object.entries(options.groups).map(([id, globs]) => [id, matcher(Array.isArray(globs) ? globs : [globs])]);
   // Adapters list only parsed sources in `files`; marker files such as
@@ -51,7 +51,7 @@ export function buildModuleGraph(facts, config = {}) {
     }
     goKeys = new Map([...owners].map(([file, keys]) => [file, keys.size === 1 ? [...keys][0] : `rust-shared-source:${file}`]));
   }
-  if (lang === 'cs' && options.packageBoundaries && config.modules?.depth === undefined) {
+  if ((lang === 'cs' || lang === 'fs') && options.packageBoundaries && config.modules?.depth === undefined) {
     // Projects are the modules; a tree with one non-test project is split by namespace instead.
     const projects = (facts.languageScope?.projects || []).filter(project => !project.test);
     goKeys = new Map(projects.flatMap(project => projects.length > 1 ? project.files.map(file => [file, project.directory])

@@ -112,7 +112,7 @@ path; otherwise the local viewer writes `<out>/baseline.json`.
 See [C and C++ source analysis](docs/C_CPP.md) for the compilation database
 and parser prerequisites for `c` and `cpp`.
 See [C# scope and tooling](docs/CSHARP.md) for the .NET SDK prerequisite and
-what `cs` reads.
+what `cs` reads, and [F# scope and tooling](docs/FSHARP.md) for `fs`.
 
 Output under `--out`: `architecture.html` (Archify's artifact, untouched) and,
 after the click, `analysis/raw-facts.json`, `analysis/module-graph.json`,

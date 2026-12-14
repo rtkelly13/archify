@@ -63,7 +63,7 @@ export function run({ graph, facts }) {
     }
     return [...findings.values()].sort((a, b) => JSON.stringify(a.subject).localeCompare(JSON.stringify(b.subject)));
   }
-  const java = ['java', 'kotlin', 'rust', 'cs'].includes(graph.repository?.language);
+  const java = ['java', 'kotlin', 'rust', 'cs', 'fs'].includes(graph.repository?.language);
   const rust = graph.repository?.language === 'rust';
   const ids = graph.modules.map((m) => m.id).sort();
   const sccsOf = (edges) => cyclicComponents(ids, edges);
@@ -82,7 +82,7 @@ export function run({ graph, facts }) {
     const eagerSurvives = eagerKey.has(scc.join(' '));
     const lazyEdges = internal.filter(lazyOnly);
     const kind = java ? 'structural' : eagerSurvives ? 'eager' : 'mixed';
-    const level = rust || graph.repository?.language === 'cs' ? 'info' : kind === 'mixed' ? 'warning' : severity;
+    const level = rust || ['cs', 'fs'].includes(graph.repository?.language) ? 'info' : kind === 'mixed' ? 'warning' : severity;
     const pathEdges = eagerSurvives ? internal.filter(isEager) : internal;
     const pathOut = new Map(scc.map((id) => [id, []]));
     for (const edge of pathEdges) pathOut.get(edge.from).push(edge.to);
@@ -91,7 +91,7 @@ export function run({ graph, facts }) {
     return {
       code, dimension, severity: level, confidence,
       message: java
-        ? `${scc.length} modules form a structural ${{ rust: 'Rust', kotlin: 'Kotlin', cs: 'C#' }[graph.repository?.language] || 'Java'} dependency cycle: ${path.map(id => labelOf.get(id)).join(' → ')} → ${labelOf.get(path[0])}. ${rust ? 'Source references do not establish runtime import order or partial initialization.' : 'Directory grouping does not establish file cycles or class initialization behavior.'}`
+        ? `${scc.length} modules form a structural ${{ rust: 'Rust', kotlin: 'Kotlin', cs: 'C#', fs: 'F#' }[graph.repository?.language] || 'Java'} dependency cycle: ${path.map(id => labelOf.get(id)).join(' → ')} → ${labelOf.get(path[0])}. ${rust ? 'Source references do not establish runtime import order or partial initialization.' : 'Directory grouping does not establish file cycles or class initialization behavior.'}`
         : eagerSurvives
         ? `${scc.length} modules depend on each other at package level: ${path.map((id) => labelOf.get(id)).join(' → ')} → ${labelOf.get(path[0])}. See coupling/import-cycle for whether any file actually cycles.`
         : `${scc.length} modules form a package-level dependency component containing deferred, conditional, or type-only edges: ${path.map((id) => labelOf.get(id)).join(' → ')} → ${labelOf.get(path[0])}. This grouping does not establish initialization behavior; it may also contain module-scope subcycles.`,

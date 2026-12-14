@@ -81,6 +81,7 @@
             "go",
             "rust",
             "cs",
+            "fs",
             "c",
             "cpp"
           ]
@@ -1204,6 +1205,17 @@
     },
     "languageScope": {
       "oneOf": [
+        {
+          "type": "object",
+          "required": ["language", "projects", "typing", "excludedFiles", "limitations"],
+          "properties": {
+            "language": { "const": "fs" },
+            "projects": { "type": "array", "items": { "type": "object", "required": ["name", "directory", "test", "files", "namespaces"] } },
+            "typing": { "type": "object", "required": ["symbolUses", "errors"], "description": "Symbol uses the F# type checker resolved, and the errors it reported: usually NuGet package types, which are not loaded." },
+            "excludedFiles": { "type": "array" },
+            "limitations": { "type": "array", "items": { "type": "string" } }
+          }
+        },
         {
           "type": "object",
           "required": ["language", "projects", "binding", "excludedFiles", "limitations"],

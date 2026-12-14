@@ -128,7 +128,7 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/archify-clang"
           "$RUNNER_TEMP/archify-clang/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: --no-deps libclang==18.1.1
-      - name: Install .NET SDK for the Code Analysis C# helper
+      - name: Install .NET SDK for the Code Analysis C# and F# helpers
         if: matrix.module-shard
         uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
         with:
@@ -151,6 +151,7 @@ jobs:
           ARCHIFY_CPP_PYTHON: ${{ runner.temp }}/archify-clang/bin/python
           ARCHIFY_CPP_REQUIRED: '1'
           ARCHIFY_CS_REQUIRED: '1'
+          ARCHIFY_FS_REQUIRED: '1'
           DOTNET_CLI_TELEMETRY_OPTOUT: '1'
           DOTNET_NOLOGO: '1'
       - name: Restore Node test cache
