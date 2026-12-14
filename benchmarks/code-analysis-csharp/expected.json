@@ -1,0 +1,658 @@
+{
+  "environment": {
+    "dotnetSdk": "10.0.116",
+    "node": "v22.23.5",
+    "platform": "linux-x64"
+  },
+  "projects": {
+    "Newtonsoft.Json": {
+      "commit": "52fa3aef1f2cadcd3a3f874251eddc98d3efbbaa",
+      "measured": {
+        "files": 951,
+        "roles": {
+          "generated": 3,
+          "source": 244,
+          "test": 704
+        },
+        "lines": 197496,
+        "projects": 4,
+        "testProjects": 1,
+        "modules": 3,
+        "moduleEdges": 2,
+        "dependencies": 4505,
+        "externalNamespaces": 2058,
+        "functions": 7374,
+        "maxComplexity": 54,
+        "maxNesting": 7,
+        "names": 169380,
+        "unbound": 28952,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 52,
+          "complexity/function:warning": 36,
+          "coupling/concentration:warning": 10,
+          "coupling/import-cycle:info": 2,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "c3acc6ccbcb184bc38cc547c3865ca6825c60d753a5dc05453bcb182e7b704e4",
+        "findingsDigest": "e98d516e38e810fcf686f782dac2c08cb39f7c6d873293d08b406c050c1b1b13"
+      }
+    },
+    "Dapper": {
+      "commit": "050288cf5c186af282848fbe760322c25de9a9ae",
+      "measured": {
+        "files": 165,
+        "roles": {
+          "generated": 1,
+          "source": 102,
+          "test": 62
+        },
+        "lines": 28839,
+        "projects": 11,
+        "testProjects": 1,
+        "modules": 6,
+        "moduleEdges": 4,
+        "dependencies": 429,
+        "externalNamespaces": 561,
+        "functions": 2033,
+        "maxComplexity": 83,
+        "maxNesting": 7,
+        "names": 36050,
+        "unbound": 4620,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 8,
+          "complexity/function:warning": 7,
+          "coupling/concentration:warning": 2,
+          "coupling/import-cycle:info": 4,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "e9d50e51a6f097cc35a71c5f2d86888083cd1a598c78908228518390cb60e8ec",
+        "findingsDigest": "39288df0c9b6b03edec7a3f81f93bdc7497bd696dbcd7a29c59e5766ebd51780"
+      }
+    },
+    "Polly": {
+      "commit": "e85e8919f6c63ab02aa343039a0e0ff153173dac",
+      "measured": {
+        "files": 803,
+        "roles": {
+          "source": 593,
+          "test": 210
+        },
+        "lines": 106887,
+        "projects": 22,
+        "testProjects": 5,
+        "modules": 17,
+        "moduleEdges": 14,
+        "dependencies": 3215,
+        "externalNamespaces": 338,
+        "functions": 5099,
+        "maxComplexity": 30,
+        "maxNesting": 4,
+        "names": 133182,
+        "unbound": 67753,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:warning": 1,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 8,
+          "coupling/import-cycle:info": 10,
+          "coupling/internal-leak:info": 3
+        },
+        "factsDigest": "b52ae274751c1006fa95a826fddaad8bc5b08f554c6d9abda3f2eaeffe6da06d",
+        "findingsDigest": "1b2dd8387fbc6c6a6cbe7cc736fa5e7e3f4cb4f16b3c2ee9f5e0f700b4cf4e83"
+      }
+    },
+    "Serilog": {
+      "commit": "09cc8b7a086d53e0bf71dadabdea8c4fddcd3b67",
+      "measured": {
+        "files": 823,
+        "roles": {
+          "generated": 8,
+          "source": 521,
+          "test": 294
+        },
+        "lines": 82364,
+        "projects": 75,
+        "testProjects": 29,
+        "modules": 46,
+        "moduleEdges": 79,
+        "dependencies": 3759,
+        "externalNamespaces": 651,
+        "functions": 4544,
+        "maxComplexity": 53,
+        "maxNesting": 6,
+        "names": 80030,
+        "unbound": 11342,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 22,
+          "complexity/function:warning": 3,
+          "coupling/concentration:info": 1,
+          "coupling/import-cycle:info": 18,
+          "coupling/internal-leak:info": 7
+        },
+        "factsDigest": "abb46203a5cbee6252892787ca5f40500e43551c081e11ffadea8ef6261e722d",
+        "findingsDigest": "b461c7ed12f7961bd963a1d79ee83d412b86a9efdd362fff150743c09896a212"
+      }
+    },
+    "FluentValidation": {
+      "commit": "5903fa65863ec66dabf10646b9c09b33130a03e8",
+      "measured": {
+        "files": 219,
+        "roles": {
+          "generated": 1,
+          "source": 151,
+          "test": 67
+        },
+        "lines": 26832,
+        "projects": 5,
+        "testProjects": 1,
+        "modules": 4,
+        "moduleEdges": 2,
+        "dependencies": 1067,
+        "externalNamespaces": 460,
+        "functions": 1723,
+        "maxComplexity": 62,
+        "maxNesting": 4,
+        "names": 28976,
+        "unbound": 1819,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 3,
+          "complexity/function:warning": 61,
+          "coupling/import-cycle:info": 4,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "d34e2a0e337fa3e92b48c1c514279a9eab964174b9a5b9bb66dcc446d6d88974",
+        "findingsDigest": "e205194bdf0d4c391cdbdb1596d4e0ea161073510b7385e807f1bb244468c3b1"
+      }
+    },
+    "xunit": {
+      "commit": "223689559ad749755763f225e229560b05a310fc",
+      "measured": {
+        "files": 1550,
+        "roles": {
+          "generated": 12,
+          "source": 116,
+          "test": 1422
+        },
+        "lines": 185865,
+        "projects": 63,
+        "testProjects": 61,
+        "modules": 2,
+        "moduleEdges": 0,
+        "dependencies": 7347,
+        "externalNamespaces": 1013,
+        "functions": 10844,
+        "maxComplexity": 72,
+        "maxNesting": 15,
+        "names": 203537,
+        "unbound": 62509,
+        "excluded": {
+          "compile-remove": 2
+        },
+        "parseErrors": 1,
+        "findings": {
+          "complexity/function:info": 4,
+          "complexity/function:warning": 2
+        },
+        "factsDigest": "9b3394a5f385b2cf854294b4b4509404fcf2cccf5aea3a59dab7b5058068690d",
+        "findingsDigest": "46bf3f97b021819a255be6cb76930766c7722f01cff9a7fec2f617b137402726"
+      }
+    },
+    "NUnit": {
+      "commit": "f8c047c64eea12baf8e78b619df296a4d20cea65",
+      "measured": {
+        "files": 1109,
+        "roles": {
+          "source": 666,
+          "test": 443
+        },
+        "lines": 158569,
+        "projects": 15,
+        "testProjects": 5,
+        "modules": 10,
+        "moduleEdges": 10,
+        "dependencies": 8117,
+        "externalNamespaces": 1047,
+        "functions": 11404,
+        "maxComplexity": 43,
+        "maxNesting": 7,
+        "names": 164231,
+        "unbound": 2328,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 26,
+          "complexity/function:warning": 12,
+          "coupling/concentration:warning": 2,
+          "coupling/import-cycle:info": 10,
+          "coupling/internal-leak:info": 2
+        },
+        "factsDigest": "9615fc47f8b3641a664714ffd9acee6fbc18c2c153b19a19b658a13190b7ede3",
+        "findingsDigest": "d4a63ba762378e9616d10a2888e524bfd97aec25918590f4aa43608a3090fbca"
+      }
+    },
+    "System.CommandLine": {
+      "commit": "3e1964c8b12ec3b8ea1fd103a0dc1dd64aa8e240",
+      "measured": {
+        "files": 201,
+        "roles": {
+          "source": 123,
+          "test": 78
+        },
+        "lines": 30947,
+        "projects": 14,
+        "testProjects": 4,
+        "modules": 9,
+        "moduleEdges": 4,
+        "dependencies": 1076,
+        "externalNamespaces": 489,
+        "functions": 1642,
+        "maxComplexity": 36,
+        "maxNesting": 7,
+        "names": 28541,
+        "unbound": 4397,
+        "excluded": {
+          "compile-remove": 1
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 8,
+          "complexity/function:warning": 6,
+          "coupling/concentration:warning": 1,
+          "coupling/import-cycle:info": 2,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "5c094fdf6d03f8542d652e833bcc4686c7770b9a4ac1bdd38eb642b40e91b7a3",
+        "findingsDigest": "1d908c31e65db43882482e74e207ea42490c311f6265eed4d63a365b15c97b92"
+      }
+    },
+    "Spectre.Console": {
+      "commit": "04b5dac6398dce0838c48cc3a3b6d1cc8a7f1747",
+      "measured": {
+        "files": 476,
+        "roles": {
+          "generated": 13,
+          "source": 379,
+          "test": 84
+        },
+        "lines": 82352,
+        "projects": 9,
+        "testProjects": 2,
+        "modules": 7,
+        "moduleEdges": 7,
+        "dependencies": 2070,
+        "externalNamespaces": 143,
+        "functions": 3166,
+        "maxComplexity": 72,
+        "maxNesting": 6,
+        "names": 55034,
+        "unbound": 3629,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 18,
+          "complexity/function:warning": 23,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 1,
+          "coupling/import-cycle:info": 16,
+          "coupling/internal-leak:info": 2
+        },
+        "factsDigest": "0ed37db4fbeaffc472596caf222cb17a505508869b8af1a8653c4d57a21feae1",
+        "findingsDigest": "1c058b6877c8f1073ee659bb00c21dd4ffb78ce9c1fdc54c0fa005c786a742c3"
+      }
+    },
+    "Humanizer": {
+      "commit": "5cc7d6ae535054f3a07357d227d4316d6183d2af",
+      "measured": {
+        "files": 735,
+        "roles": {
+          "source": 447,
+          "test": 288
+        },
+        "lines": 155528,
+        "projects": 145,
+        "testProjects": 2,
+        "modules": 143,
+        "moduleEdges": 4,
+        "dependencies": 2206,
+        "externalNamespaces": 623,
+        "functions": 6771,
+        "maxComplexity": 78,
+        "maxNesting": 7,
+        "names": 188184,
+        "unbound": 27483,
+        "excluded": {
+          "second-project-in-directory": 4
+        },
+        "parseErrors": 1,
+        "findings": {
+          "complexity/function:info": 44,
+          "complexity/function:warning": 28,
+          "coupling/concentration:warning": 7,
+          "coupling/import-cycle:info": 6,
+          "coupling/internal-leak:info": 2
+        },
+        "factsDigest": "5062edfc66898d5941ec6c38606a2a2bae23c45b32fb09fbac20a0173e78c27b",
+        "findingsDigest": "d6a79da597c25a1879980fd418096538b0a4d45c18bd76948ce94c11b155e5d5"
+      }
+    },
+    "NodaTime": {
+      "commit": "a0daa7be1d158a09f1c3ea3c90cb9c175485ecb9",
+      "measured": {
+        "files": 487,
+        "roles": {
+          "source": 270,
+          "test": 217
+        },
+        "lines": 77226,
+        "projects": 16,
+        "testProjects": 3,
+        "modules": 13,
+        "moduleEdges": 12,
+        "dependencies": 2931,
+        "externalNamespaces": 1193,
+        "functions": 5210,
+        "maxComplexity": 32,
+        "maxNesting": 5,
+        "names": 89864,
+        "unbound": 11332,
+        "excluded": {},
+        "parseErrors": 1,
+        "findings": {
+          "complexity/function:info": 18,
+          "complexity/function:warning": 3,
+          "coupling/concentration:warning": 2,
+          "coupling/import-cycle:info": 6,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "b93f55426f0d433ea5da70e4f7f931f58b864937e8eeabcb41b0517d4ebf1f19",
+        "findingsDigest": "4ca5f365b0f148a26db10422e1acacb7c0f979f93a4ce22f04157ecb9ccf52b7"
+      }
+    },
+    "CommunityToolkit": {
+      "commit": "b135626dd54d33b8f05f2ff31591592c004aa848",
+      "measured": {
+        "files": 385,
+        "roles": {
+          "generated": 4,
+          "source": 307,
+          "test": 74
+        },
+        "lines": 90962,
+        "projects": 27,
+        "testProjects": 13,
+        "modules": 5,
+        "moduleEdges": 0,
+        "dependencies": 740,
+        "externalNamespaces": 1108,
+        "functions": 3667,
+        "maxComplexity": 24,
+        "maxNesting": 4,
+        "names": 73739,
+        "unbound": 19244,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 8,
+          "coupling/concentration:warning": 4,
+          "coupling/import-cycle:info": 8
+        },
+        "factsDigest": "a83ea61d52378821e5b5e10fb20308ef72fbfde83a7517241e810b8aa42da858",
+        "findingsDigest": "42fa1e0efcee056190e87648b38fd0038455afc90e4ce6b3a4b855a9700657c0"
+      }
+    },
+    "BenchmarkDotNet": {
+      "commit": "a2905acba67ef37232df8681fc765849ee64f2b0",
+      "measured": {
+        "files": 1161,
+        "roles": {
+          "generated": 7,
+          "source": 772,
+          "test": 382
+        },
+        "lines": 121182,
+        "projects": 29,
+        "testProjects": 8,
+        "modules": 20,
+        "moduleEdges": 24,
+        "dependencies": 6830,
+        "externalNamespaces": 1290,
+        "functions": 8926,
+        "maxComplexity": 93,
+        "maxNesting": 13,
+        "names": 131241,
+        "unbound": 36017,
+        "excluded": {
+          "compile-remove": 1
+        },
+        "parseErrors": 2,
+        "findings": {
+          "complexity/function:info": 42,
+          "complexity/function:warning": 21,
+          "coupling/concentration:warning": 3,
+          "coupling/cycle:info": 1,
+          "coupling/import-cycle:info": 2,
+          "coupling/internal-leak:info": 2
+        },
+        "factsDigest": "36ccce8da610fcb91ad090db6e91759e80adbb34e31b4ac416677e30af8c2f72",
+        "findingsDigest": "cc94380981eff50d06de8381ca5776ea480c18b54c89de0e55d76fd21f9edb1b"
+      }
+    },
+    "StackExchange.Redis": {
+      "commit": "4b1f73368ed28cb5c3a0a682d0a50eab85402112",
+      "measured": {
+        "files": 850,
+        "roles": {
+          "generated": 1,
+          "source": 433,
+          "test": 416
+        },
+        "lines": 196114,
+        "projects": 27,
+        "testProjects": 4,
+        "modules": 15,
+        "moduleEdges": 16,
+        "dependencies": 6664,
+        "externalNamespaces": 2179,
+        "functions": 11820,
+        "maxComplexity": 288,
+        "maxNesting": 10,
+        "names": 276854,
+        "unbound": 33042,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 78,
+          "complexity/function:warning": 47,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 14,
+          "coupling/import-cycle:info": 9,
+          "coupling/internal-leak:info": 3
+        },
+        "factsDigest": "5f3571466c77e87dbfecb1219cc9afea8ca18054c505ac2e96f69a28d48b7c06",
+        "findingsDigest": "c9c9cc59bace7c654cc22980076f106ffc3e74b426c08be9341f7dcdd1e143bb"
+      }
+    },
+    "Scrutor": {
+      "commit": "7f315dab5b0f7134a6be58941db1da8c904507e2",
+      "measured": {
+        "files": 45,
+        "roles": {
+          "source": 39,
+          "test": 6
+        },
+        "lines": 5437,
+        "projects": 2,
+        "testProjects": 1,
+        "modules": 3,
+        "moduleEdges": 2,
+        "dependencies": 131,
+        "externalNamespaces": 102,
+        "functions": 352,
+        "maxComplexity": 11,
+        "maxNesting": 3,
+        "names": 6092,
+        "unbound": 1456,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "coupling/import-cycle:info": 4,
+          "coupling/internal-leak:info": 1
+        },
+        "factsDigest": "fa5f27b2994cf482e0c18acbf3ddf4240ae19a5bab8ffd69a90656a4724d98e2",
+        "findingsDigest": "9d517f30a29bbd5aea1707711c94882bb37d739a59e7c2520095e9e0cae2d944"
+      }
+    },
+    "CleanArchitecture": {
+      "commit": "0c0517ffce55aaafbefa67d04145c827e6f1837f",
+      "measured": {
+        "files": 365,
+        "roles": {
+          "generated": 7,
+          "source": 295,
+          "test": 63
+        },
+        "lines": 11809,
+        "projects": 22,
+        "testProjects": 7,
+        "modules": 15,
+        "moduleEdges": 12,
+        "dependencies": 812,
+        "externalNamespaces": 375,
+        "functions": 586,
+        "maxComplexity": 11,
+        "maxNesting": 2,
+        "names": 12701,
+        "unbound": 5332,
+        "excluded": {
+          "compile-remove": 4
+        },
+        "parseErrors": 0,
+        "findings": {
+          "coupling/import-cycle:info": 4,
+          "coupling/internal-leak:info": 6
+        },
+        "factsDigest": "3489df2d0d90eac60dd621c417944dadc8d438e9773fe2704bb01037035dda47",
+        "findingsDigest": "8ef44597274bf26005deed95ca3edc730048fa6d9397b48b534bebafba37f0a2"
+      }
+    },
+    "eShop": {
+      "commit": "f75cb1d7f56b6a65dbe0eb578a3e8317a542d6bd",
+      "measured": {
+        "files": 547,
+        "roles": {
+          "generated": 17,
+          "source": 516,
+          "test": 14
+        },
+        "lines": 26786,
+        "projects": 29,
+        "testProjects": 4,
+        "modules": 25,
+        "moduleEdges": 33,
+        "dependencies": 1150,
+        "externalNamespaces": 558,
+        "functions": 1358,
+        "maxComplexity": 17,
+        "maxNesting": 4,
+        "names": 29325,
+        "unbound": 10585,
+        "excluded": {},
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 2,
+          "coupling/concentration:info": 1,
+          "coupling/import-cycle:info": 6,
+          "coupling/internal-leak:info": 14
+        },
+        "factsDigest": "2908ee952fb18cc99aa999f4ef43e4728af4a9860a4f80e9b8a41fb337334387",
+        "findingsDigest": "7eaa74824c2b0962371ae171ace53ae64021f0f650b242ab35702be495a7f9ae"
+      }
+    },
+    "MassTransit": {
+      "commit": "42e28676e3037acdf496b36b35b959bfe6318802",
+      "measured": {
+        "files": 5498,
+        "roles": {
+          "generated": 4,
+          "source": 4278,
+          "test": 1216
+        },
+        "lines": 417904,
+        "projects": 59,
+        "testProjects": 27,
+        "modules": 32,
+        "moduleEdges": 61,
+        "dependencies": 40039,
+        "externalNamespaces": 12090,
+        "functions": 26808,
+        "maxComplexity": 155,
+        "maxNesting": 8,
+        "names": 451458,
+        "unbound": 46123,
+        "excluded": {
+          "compile-remove": 4
+        },
+        "parseErrors": 0,
+        "findings": {
+          "complexity/function:info": 47,
+          "complexity/function:warning": 6,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 4,
+          "coupling/import-cycle:info": 71,
+          "coupling/internal-leak:info": 4
+        },
+        "factsDigest": "5224d41f76c0642848227273e7f1451c8c8e6d701647bde84714e2292c96c7bb",
+        "findingsDigest": "c2c7e402511787e6825e5b4416b5fa68278f5508123ebaa897c1e89c2a87e062"
+      }
+    },
+    "EFCore": {
+      "commit": "8e5d0464dab6cf0c7bf6abfcd6e3293a0c7898c3",
+      "measured": {
+        "files": 5540,
+        "roles": {
+          "generated": 25,
+          "source": 3992,
+          "test": 1523
+        },
+        "lines": 1696398,
+        "projects": 56,
+        "testProjects": 20,
+        "modules": 31,
+        "moduleEdges": 91,
+        "dependencies": 28409,
+        "externalNamespaces": 2549,
+        "functions": 82344,
+        "maxComplexity": 183,
+        "maxNesting": 9,
+        "names": 1905301,
+        "unbound": 601538,
+        "excluded": {
+          "compile-remove": 427,
+          "second-project-in-directory": 3
+        },
+        "parseErrors": 4,
+        "findings": {
+          "complexity/function:info": 353,
+          "complexity/function:warning": 219,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 145,
+          "coupling/cycle:info": 1,
+          "coupling/hub:warning": 1,
+          "coupling/import-cycle:info": 69,
+          "coupling/internal-leak:info": 12
+        },
+        "factsDigest": "519e0fe49a6d0a7c0cfb34cfea657b66c684efc5ff241591cf1dd633b4c214e7",
+        "findingsDigest": "c945ea3842557ed26072a3be702ee2c4a51c2083495643f950d0dae581ba19f8"
+      }
+    }
+  }
+}
