@@ -1,9 +1,9 @@
 # C# scope and tooling
 
 Select the adapter with `--language cs`. It needs the .NET 10 SDK or later on `PATH` (or `ARCHIFY_DOTNET`): the
-helper, `extract/cs/extract.cs`, is a file-based program that the SDK compiles on first use, fetching its one
-dependency, `Microsoft.CodeAnalysis.CSharp` (Roslyn), from NuGet. The analyzed projects are never restored, built
-or run, and MSBuild is not evaluated.
+helper, `extract/cs/extract.cs`, is a file-based program that the SDK compiles on first use, fetching its two
+dependencies, `Microsoft.CodeAnalysis.CSharp` (Roslyn) and `Microsoft.Extensions.FileSystemGlobbing`, from NuGet.
+The analyzed projects are never restored, built or run, and MSBuild is not evaluated.
 
 C# is not detected automatically. The shared default `include` is unchanged, so existing findings stay comparable;
 add `**/*.cs` to the configuration's `include` to have a C# tree detected without the option.
