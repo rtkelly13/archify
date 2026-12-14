@@ -31,35 +31,35 @@ Framework types are bound against the running .NET runtime, so the unbound count
 
 | Project | Result | Files | Lines | Projects (test) | Modules / edges | File dependencies | Functions | Max complexity | Names unbound | Parse errors | Findings | Extract s | Evaluate s |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Newtonsoft.Json | recorded | 951 | 197496 | 4 (1) | 3 / 2 | 4505 | 7374 | 54 | 17.1% | 0 | 101 | 17.0 | 0.2 |
-| Dapper | recorded | 165 | 28839 | 11 (1) | 6 / 4 | 429 | 2033 | 83 | 12.8% | 0 | 22 | 5.5 | 0.0 |
-| Polly | recorded | 803 | 106887 | 22 (5) | 17 / 14 | 3215 | 5099 | 30 | 50.9% | 0 | 23 | 13.7 | 0.1 |
-| Serilog | recorded | 823 | 82364 | 75 (29) | 46 / 79 | 3759 | 4544 | 53 | 14.2% | 0 | 51 | 12.2 | 0.1 |
+| Newtonsoft.Json | recorded | 951 | 197496 | 4 (1) | 3 / 2 | 4505 | 7374 | 54 | 17.1% | 0 | 101 | 18.5 | 0.2 |
+| Dapper | recorded | 165 | 28839 | 11 (1) | 6 / 4 | 429 | 2033 | 83 | 12.8% | 0 | 22 | 5.7 | 0.0 |
+| Polly | recorded | 803 | 106887 | 22 (4) | 18 / 19 | 3215 | 5099 | 30 | 50.9% | 0 | 24 | 13.2 | 0.2 |
+| Serilog | recorded | 823 | 82364 | 75 (29) | 46 / 79 | 3759 | 4544 | 53 | 14.2% | 0 | 51 | 11.9 | 0.1 |
 | FluentValidation | recorded | 219 | 26832 | 5 (1) | 4 / 2 | 1067 | 1723 | 62 | 6.3% | 0 | 69 | 5.5 | 0.0 |
-| xunit | recorded | 1550 | 185865 | 63 (61) | 2 / 0 | 7347 | 10844 | 72 | 30.7% | 1 | 6 | 21.5 | 0.1 |
-| NUnit | recorded | 1109 | 158569 | 15 (5) | 10 / 10 | 8117 | 11404 | 43 | 1.4% | 0 | 52 | 18.6 | 0.3 |
-| System.CommandLine | recorded | 201 | 30947 | 14 (4) | 9 / 4 | 1076 | 1642 | 36 | 15.4% | 0 | 18 | 4.5 | 0.0 |
-| Spectre.Console | recorded | 476 | 82352 | 9 (2) | 7 / 7 | 2070 | 3166 | 72 | 6.6% | 0 | 61 | 6.9 | 0.1 |
-| Humanizer | recorded | 735 | 155528 | 145 (2) | 143 / 4 | 2206 | 6771 | 78 | 14.6% | 1 | 87 | 19.4 | 0.1 |
-| NodaTime | recorded | 487 | 77226 | 16 (3) | 13 / 12 | 2931 | 5210 | 32 | 12.6% | 1 | 30 | 10.8 | 0.1 |
-| CommunityToolkit | recorded | 385 | 90962 | 27 (13) | 5 / 0 | 740 | 3667 | 24 | 26.1% | 0 | 20 | 9.8 | 0.1 |
-| BenchmarkDotNet | recorded | 1161 | 121182 | 29 (8) | 20 / 24 | 6830 | 8926 | 93 | 27.4% | 2 | 71 | 16.3 | 0.3 |
-| StackExchange.Redis | recorded | 850 | 196114 | 27 (4) | 15 / 16 | 6664 | 11820 | 288 | 11.9% | 0 | 152 | 26.2 | 0.2 |
-| Scrutor | recorded | 45 | 5437 | 2 (1) | 3 / 2 | 131 | 352 | 11 | 23.9% | 0 | 5 | 2.1 | 0.0 |
-| CleanArchitecture | recorded | 365 | 11809 | 22 (7) | 15 / 12 | 812 | 586 | 11 | 42.0% | 0 | 10 | 3.1 | 0.0 |
-| eShop | recorded | 547 | 26786 | 29 (4) | 25 / 33 | 1150 | 1358 | 17 | 36.1% | 0 | 23 | 5.7 | 0.1 |
-| MassTransit | recorded | 5498 | 417904 | 59 (27) | 32 / 61 | 40039 | 26808 | 155 | 10.2% | 0 | 133 | 37.5 | 1.3 |
-| EFCore | recorded | 5540 | 1696398 | 56 (20) | 31 / 91 | 28409 | 82344 | 183 | 31.6% | 4 | 801 | 111.4 | 1.7 |
+| xunit | recorded | 1550 | 185865 | 63 (32) | 18 / 26 | 7347 | 10844 | 72 | 30.7% | 0 | 92 | 22.1 | 0.3 |
+| NUnit | recorded | 1109 | 158569 | 15 (4) | 11 / 13 | 8117 | 11404 | 43 | 1.4% | 0 | 52 | 18.1 | 0.2 |
+| System.CommandLine | recorded | 201 | 30947 | 14 (4) | 9 / 4 | 1076 | 1642 | 36 | 15.4% | 0 | 18 | 4.6 | 0.0 |
+| Spectre.Console | recorded | 476 | 82352 | 9 (2) | 7 / 7 | 2070 | 3166 | 72 | 6.6% | 0 | 61 | 7.0 | 0.1 |
+| Humanizer | recorded | 735 | 155528 | 145 (2) | 143 / 4 | 2206 | 6771 | 78 | 14.6% | 0 | 87 | 18.2 | 0.1 |
+| NodaTime | recorded | 487 | 77226 | 16 (3) | 13 / 12 | 2971 | 5212 | 32 | 12.3% | 0 | 30 | 9.8 | 0.1 |
+| CommunityToolkit | recorded | 385 | 90962 | 27 (13) | 5 / 0 | 740 | 3667 | 24 | 26.1% | 0 | 20 | 9.7 | 0.1 |
+| BenchmarkDotNet | recorded | 1161 | 121182 | 29 (8) | 20 / 24 | 6830 | 8926 | 93 | 27.4% | 2 | 71 | 16.2 | 0.3 |
+| StackExchange.Redis | recorded | 850 | 196114 | 27 (4) | 15 / 16 | 6664 | 11820 | 288 | 11.9% | 0 | 152 | 24.8 | 0.2 |
+| Scrutor | recorded | 45 | 5437 | 2 (1) | 3 / 2 | 131 | 352 | 11 | 23.9% | 0 | 5 | 2.2 | 0.0 |
+| CleanArchitecture | recorded | 365 | 11809 | 22 (7) | 15 / 12 | 812 | 586 | 11 | 42.0% | 0 | 10 | 3.3 | 0.0 |
+| eShop | recorded | 547 | 26786 | 29 (0) | 29 / 38 | 1150 | 1358 | 17 | 36.1% | 0 | 24 | 5.8 | 0.1 |
+| MassTransit | recorded | 5498 | 417904 | 59 (27) | 32 / 61 | 40039 | 26808 | 155 | 10.2% | 0 | 133 | 37.1 | 1.3 |
+| EFCore | recorded | 5540 | 1696398 | 56 (14) | 37 / 127 | 28409 | 82344 | 183 | 31.6% | 2 | 989 | 110.9 | 2.1 |
 
 
 ## Findings by rule
 
 - **Newtonsoft.Json:** complexity/function:info 52, complexity/function:warning 36, coupling/concentration:warning 10, coupling/import-cycle:info 2, coupling/internal-leak:info 1
 - **Dapper:** complexity/function:info 8, complexity/function:warning 7, coupling/concentration:warning 2, coupling/import-cycle:info 4, coupling/internal-leak:info 1
-- **Polly:** complexity/function:warning 1, coupling/concentration:info 1, coupling/concentration:warning 8, coupling/import-cycle:info 10, coupling/internal-leak:info 3
+- **Polly:** complexity/function:warning 1, coupling/concentration:info 1, coupling/concentration:warning 8, coupling/import-cycle:info 10, coupling/internal-leak:info 4
 - **Serilog:** complexity/function:info 22, complexity/function:warning 3, coupling/concentration:info 1, coupling/import-cycle:info 18, coupling/internal-leak:info 7
 - **FluentValidation:** complexity/function:info 3, complexity/function:warning 61, coupling/import-cycle:info 4, coupling/internal-leak:info 1
-- **xunit:** complexity/function:info 4, complexity/function:warning 2
+- **xunit:** complexity/function:info 41, complexity/function:warning 27, coupling/concentration:info 1, coupling/concentration:warning 2, coupling/cycle:info 1, coupling/import-cycle:info 16, coupling/internal-leak:info 4
 - **NUnit:** complexity/function:info 26, complexity/function:warning 12, coupling/concentration:warning 2, coupling/import-cycle:info 10, coupling/internal-leak:info 2
 - **System.CommandLine:** complexity/function:info 8, complexity/function:warning 6, coupling/concentration:warning 1, coupling/import-cycle:info 2, coupling/internal-leak:info 1
 - **Spectre.Console:** complexity/function:info 18, complexity/function:warning 23, coupling/concentration:info 1, coupling/concentration:warning 1, coupling/import-cycle:info 16, coupling/internal-leak:info 2
@@ -70,6 +70,6 @@ Framework types are bound against the running .NET runtime, so the unbound count
 - **StackExchange.Redis:** complexity/function:info 78, complexity/function:warning 47, coupling/concentration:info 1, coupling/concentration:warning 14, coupling/import-cycle:info 9, coupling/internal-leak:info 3
 - **Scrutor:** coupling/import-cycle:info 4, coupling/internal-leak:info 1
 - **CleanArchitecture:** coupling/import-cycle:info 4, coupling/internal-leak:info 6
-- **eShop:** complexity/function:info 2, coupling/concentration:info 1, coupling/import-cycle:info 6, coupling/internal-leak:info 14
+- **eShop:** complexity/function:info 2, coupling/concentration:info 1, coupling/import-cycle:info 6, coupling/internal-leak:info 15
 - **MassTransit:** complexity/function:info 47, complexity/function:warning 6, coupling/concentration:info 1, coupling/concentration:warning 4, coupling/import-cycle:info 71, coupling/internal-leak:info 4
-- **EFCore:** complexity/function:info 353, complexity/function:warning 219, coupling/concentration:info 1, coupling/concentration:warning 145, coupling/cycle:info 1, coupling/hub:warning 1, coupling/import-cycle:info 69, coupling/internal-leak:info 12
+- **EFCore:** complexity/function:info 405, complexity/function:warning 231, coupling/concentration:info 1, coupling/concentration:warning 226, coupling/cycle:info 1, coupling/hub:warning 2, coupling/import-cycle:info 106, coupling/internal-leak:info 17

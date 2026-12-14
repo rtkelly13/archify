@@ -1,7 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { classifyRole, lineCount, listFiles, snapshotFiles } from '../shared/files.mjs';
+import { listFiles, snapshotFiles } from '../shared/files.mjs';
 import { describeRepository } from '../shared/git.mjs';
 import { fail } from '../shared/diagnostics.mjs';
 
@@ -26,17 +26,11 @@ export function extract(root, config) {
   const snapshot = snapshotFiles(root, {
     ...config, include: [...(config.include || []), '**/*.cs', '**/*.csproj', '**/Directory.Build.props'], exclude: [...(config.exclude || []), ...BUILD_OUTPUT],
   }, captured);
-  const sources = {}, undecodable = [], unread = [];
+  // As the C# compiler does, read a file that is not valid UTF-8 in a single-byte encoding instead of refusing it.
+  const utf8 = new TextDecoder('utf-8', { fatal: true });   // also drops a byte-order mark
+  const sources = {};
   for (const [file, bytes] of snapshot) {
-    try {
-      sources[file] = new TextDecoder('utf-8', { fatal: true }).decode(bytes);   // also drops a byte-order mark
-    } catch {
-      // As for the other adapters, the file keeps its record and contributes nothing else.
-      if (!isSource(file)) continue;
-      const sourceText = bytes.toString('utf8');
-      unread.push({ path: file, sourceText, loc: lineCount(sourceText), role: classifyRole(file, config.roles) });
-      undecodable.push({ path: file, message: 'C# source must be UTF-8; this file could not be decoded.' });
-    }
+    try { sources[file] = utf8.decode(bytes); } catch { sources[file] = bytes.toString('latin1'); }
   }
   const command = process.env.ARCHIFY_DOTNET || 'dotnet';
   // Run from the helper's own directory: the dotnet host reads global.json from the working directory, and one
@@ -48,7 +42,5 @@ export function extract(root, config) {
   });
   let facts;
   try { facts = JSON.parse(result.stdout); } catch { fail('extract/cs-output-invalid', 'The Roslyn helper returned invalid JSON.', { supportedFixes: ['report this analyzer failure'] }); }
-  const parse_errors = [...undecodable, ...(facts.parse_errors || [])];
-  const files = [...facts.files, ...unread].sort((a, b) => a.path < b.path ? -1 : 1);
-  return { ...facts, repository: { ...describeRepository(root), ...facts.repository }, files, ...(parse_errors.length ? { parse_errors } : {}) };
+  return { ...facts, repository: { ...describeRepository(root), ...facts.repository } };
 }

@@ -78,14 +78,14 @@
       "measured": {
         "files": 803,
         "roles": {
-          "source": 593,
-          "test": 210
+          "source": 628,
+          "test": 175
         },
         "lines": 106887,
         "projects": 22,
-        "testProjects": 5,
-        "modules": 17,
-        "moduleEdges": 14,
+        "testProjects": 4,
+        "modules": 18,
+        "moduleEdges": 19,
         "dependencies": 3215,
         "externalNamespaces": 338,
         "functions": 5099,
@@ -100,10 +100,10 @@
           "coupling/concentration:info": 1,
           "coupling/concentration:warning": 8,
           "coupling/import-cycle:info": 10,
-          "coupling/internal-leak:info": 3
+          "coupling/internal-leak:info": 4
         },
-        "factsDigest": "b52ae274751c1006fa95a826fddaad8bc5b08f554c6d9abda3f2eaeffe6da06d",
-        "findingsDigest": "1b2dd8387fbc6c6a6cbe7cc736fa5e7e3f4cb4f16b3c2ee9f5e0f700b4cf4e83"
+        "factsDigest": "1a39d20026237cc47c266d0e26cdbf1e0e75b0c4626c00ab8d798b251daae037",
+        "findingsDigest": "10788c5018d38beb7563ebecfad2bfebf03e72a36c694d88bc3d893daf4b6696"
       }
     },
     "Serilog": {
@@ -179,14 +179,14 @@
         "files": 1550,
         "roles": {
           "generated": 12,
-          "source": 116,
-          "test": 1422
+          "source": 1123,
+          "test": 415
         },
         "lines": 185865,
         "projects": 63,
-        "testProjects": 61,
-        "modules": 2,
-        "moduleEdges": 0,
+        "testProjects": 32,
+        "modules": 18,
+        "moduleEdges": 26,
         "dependencies": 7347,
         "externalNamespaces": 1013,
         "functions": 10844,
@@ -197,13 +197,18 @@
         "excluded": {
           "compile-remove": 2
         },
-        "parseErrors": 1,
+        "parseErrors": 0,
         "findings": {
-          "complexity/function:info": 4,
-          "complexity/function:warning": 2
+          "complexity/function:info": 41,
+          "complexity/function:warning": 27,
+          "coupling/concentration:info": 1,
+          "coupling/concentration:warning": 2,
+          "coupling/cycle:info": 1,
+          "coupling/import-cycle:info": 16,
+          "coupling/internal-leak:info": 4
         },
-        "factsDigest": "9b3394a5f385b2cf854294b4b4509404fcf2cccf5aea3a59dab7b5058068690d",
-        "findingsDigest": "46bf3f97b021819a255be6cb76930766c7722f01cff9a7fec2f617b137402726"
+        "factsDigest": "7c8b214d7455394160e4d579d1ea5b9004bd02823168d06141cbbe676a1e07ed",
+        "findingsDigest": "4bf568ee8ea96a2be8fedf5884782994da16fbe1d916ffa695597e8a6ae85f50"
       }
     },
     "NUnit": {
@@ -211,14 +216,14 @@
       "measured": {
         "files": 1109,
         "roles": {
-          "source": 666,
-          "test": 443
+          "source": 668,
+          "test": 441
         },
         "lines": 158569,
         "projects": 15,
-        "testProjects": 5,
-        "modules": 10,
-        "moduleEdges": 10,
+        "testProjects": 4,
+        "modules": 11,
+        "moduleEdges": 13,
         "dependencies": 8117,
         "externalNamespaces": 1047,
         "functions": 11404,
@@ -235,8 +240,8 @@
           "coupling/import-cycle:info": 10,
           "coupling/internal-leak:info": 2
         },
-        "factsDigest": "9615fc47f8b3641a664714ffd9acee6fbc18c2c153b19a19b658a13190b7ede3",
-        "findingsDigest": "d4a63ba762378e9616d10a2888e524bfd97aec25918590f4aa43608a3090fbca"
+        "factsDigest": "b4eda80ff873111e379cbd182561cf2eada90bbd1bc5197f857afd2fd7ce1fcb",
+        "findingsDigest": "4616834f024d3c16a5469264b33a333033895296d4a54647e69c0995be503d49"
       }
     },
     "System.CommandLine": {
@@ -332,7 +337,7 @@
         "excluded": {
           "second-project-in-directory": 4
         },
-        "parseErrors": 1,
+        "parseErrors": 0,
         "findings": {
           "complexity/function:info": 44,
           "complexity/function:warning": 28,
@@ -357,15 +362,15 @@
         "testProjects": 3,
         "modules": 13,
         "moduleEdges": 12,
-        "dependencies": 2931,
+        "dependencies": 2971,
         "externalNamespaces": 1193,
-        "functions": 5210,
+        "functions": 5212,
         "maxComplexity": 32,
         "maxNesting": 5,
-        "names": 89864,
-        "unbound": 11332,
+        "names": 89884,
+        "unbound": 11017,
         "excluded": {},
-        "parseErrors": 1,
+        "parseErrors": 0,
         "findings": {
           "complexity/function:info": 18,
           "complexity/function:warning": 3,
@@ -373,8 +378,8 @@
           "coupling/import-cycle:info": 6,
           "coupling/internal-leak:info": 1
         },
-        "factsDigest": "b93f55426f0d433ea5da70e4f7f931f58b864937e8eeabcb41b0517d4ebf1f19",
-        "findingsDigest": "4ca5f365b0f148a26db10422e1acacb7c0f979f93a4ce22f04157ecb9ccf52b7"
+        "factsDigest": "b1477fdc2e519531598be50fb521fdafd91e478ace5a4bb5f73fd85e7272c260",
+        "findingsDigest": "42f657fc8b0acf9a3f3bdc83f2cb04a93dde256e53e117ca51dd9431215a215b"
       }
     },
     "CommunityToolkit": {
@@ -550,14 +555,13 @@
         "files": 547,
         "roles": {
           "generated": 17,
-          "source": 516,
-          "test": 14
+          "source": 530
         },
         "lines": 26786,
         "projects": 29,
-        "testProjects": 4,
-        "modules": 25,
-        "moduleEdges": 33,
+        "testProjects": 0,
+        "modules": 29,
+        "moduleEdges": 38,
         "dependencies": 1150,
         "externalNamespaces": 558,
         "functions": 1358,
@@ -571,10 +575,10 @@
           "complexity/function:info": 2,
           "coupling/concentration:info": 1,
           "coupling/import-cycle:info": 6,
-          "coupling/internal-leak:info": 14
+          "coupling/internal-leak:info": 15
         },
-        "factsDigest": "2908ee952fb18cc99aa999f4ef43e4728af4a9860a4f80e9b8a41fb337334387",
-        "findingsDigest": "7eaa74824c2b0962371ae171ace53ae64021f0f650b242ab35702be495a7f9ae"
+        "factsDigest": "e616328380cc4ccb69d04cd69b40c3f5f63141230b14cd8d0108d9c42b951629",
+        "findingsDigest": "088f5c8b80d9ad367071419b0f1b3025243e0993165aefa094e0fa97ed765cf8"
       }
     },
     "MassTransit": {
@@ -620,14 +624,14 @@
         "files": 5540,
         "roles": {
           "generated": 25,
-          "source": 3992,
-          "test": 1523
+          "source": 4999,
+          "test": 516
         },
         "lines": 1696398,
         "projects": 56,
-        "testProjects": 20,
-        "modules": 31,
-        "moduleEdges": 91,
+        "testProjects": 14,
+        "modules": 37,
+        "moduleEdges": 127,
         "dependencies": 28409,
         "externalNamespaces": 2549,
         "functions": 82344,
@@ -639,19 +643,19 @@
           "compile-remove": 427,
           "second-project-in-directory": 3
         },
-        "parseErrors": 4,
+        "parseErrors": 2,
         "findings": {
-          "complexity/function:info": 353,
-          "complexity/function:warning": 219,
+          "complexity/function:info": 405,
+          "complexity/function:warning": 231,
           "coupling/concentration:info": 1,
-          "coupling/concentration:warning": 145,
+          "coupling/concentration:warning": 226,
           "coupling/cycle:info": 1,
-          "coupling/hub:warning": 1,
-          "coupling/import-cycle:info": 69,
-          "coupling/internal-leak:info": 12
+          "coupling/hub:warning": 2,
+          "coupling/import-cycle:info": 106,
+          "coupling/internal-leak:info": 17
         },
-        "factsDigest": "519e0fe49a6d0a7c0cfb34cfea657b66c684efc5ff241591cf1dd633b4c214e7",
-        "findingsDigest": "c945ea3842557ed26072a3be702ee2c4a51c2083495643f950d0dae581ba19f8"
+        "factsDigest": "7854570f6404fa48cfb4ebd3dffeb54720fab5fd2d54d62a367421456a8cdd88",
+        "findingsDigest": "bb86a29708ca24fab280f7f5f4a7f9a24a0962c6864c958c3a1e3a17fe05e595"
       }
     }
   }

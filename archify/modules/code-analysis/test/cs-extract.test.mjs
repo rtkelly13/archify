@@ -37,6 +37,12 @@ test('C# facts: semantic file dependencies, roles, complexity and project module
     'src/App/Generated.g.cs': 'namespace App;\npublic class Generated { }\n',
     'tests/Core.Tests/Core.Tests.csproj': project(['..\\..\\src\\Core\\Core.csproj']),
     'tests/Core.Tests/OrderTests.cs': 'namespace Core.Tests;\npublic class OrderTests\n{\n    public void Totals() => new Core.Order().Total([1]);\n}\n',
+    // A package that only starts with a test framework's name, shared by every project, does not make them tests.
+    'Directory.Build.props': '<Project><ItemGroup><PackageReference Include="xunit.analyzers" Version="1.0.0" /></ItemGroup></Project>\n',
+    'tests/Checks/Checks.csproj': '<Project Sdk="Microsoft.NET.Sdk"><ItemGroup><PackageReference Include="xunit.v3" Version="1.0.0" /></ItemGroup></Project>\n',
+    'tests/Checks/Check.cs': 'namespace Checks;\npublic class Check { }\n',
+    'tests/Helpers.Tests/Helpers.Tests.csproj': '<Project Sdk="Microsoft.NET.Sdk"><PropertyGroup><IsTestProject>false</IsTestProject></PropertyGroup></Project>\n',
+    'tests/Helpers.Tests/Helper.cs': '#if NEVER_DEFINED\n#error not this configuration\n#endif\n#if !NET\n#error unknown framework\n#endif\nnamespace Helpers;\npublic class Helper { }\n',
   });
   const config = loadConfig();
   const { facts } = extractFacts(root, { language: 'cs', config });
@@ -57,7 +63,7 @@ test('C# facts: semantic file dependencies, roles, complexity and project module
 
   assert.deepEqual(Object.fromEntries(facts.files.map(file => [file.path, file.role])), {
     'src/App/Generated.g.cs': 'generated', 'src/App/Program.cs': 'source', 'src/Core/Order.Tax.cs': 'source', 'src/Core/Order.cs': 'source',
-    'src/Core/Rates.cs': 'source', 'tests/Core.Tests/OrderTests.cs': 'test',
+    'src/Core/Rates.cs': 'source', 'tests/Checks/Check.cs': 'test', 'tests/Core.Tests/OrderTests.cs': 'test', 'tests/Helpers.Tests/Helper.cs': 'source',
   });
 
   const total = facts.functions.find(fn => fn.name === 'Total');
@@ -66,7 +72,8 @@ test('C# facts: semantic file dependencies, roles, complexity and project module
   assert.ok(facts.functions.some(fn => fn.qualname === '<top-level>' && fn.file === 'src/App/Program.cs'));
 
   const graph = buildGraph(facts, config);
-  assert.equal(graph.modules.length, 2, 'the two non-test projects are the modules');
+  assert.equal(facts.parse_errors, undefined);
+  assert.equal(graph.modules.length, 3, 'the three non-test projects are the modules');
   assert.equal(graph.edges.length, 1);
   assert.deepEqual(schemaErrors('findings', evaluateGraph(graph, config, facts, { root })), []);
 });
@@ -134,11 +141,13 @@ test('C# facts: hostile project files and sources cannot reach outside the analy
     'Cycle/One/One.csproj': project(['..\\Two\\Two.csproj']), 'Cycle/One/One.cs': 'public class One { Two two; }\n',
     'Cycle/Two/Two.csproj': project(['..\\One\\One.csproj']), 'Cycle/Two/Two.cs': 'public class Two { One one; }\n',
   });
+  // Not UTF-8: read in a single-byte encoding, as the compiler would, and parsed like any other file.
   fs.writeFileSync(path.join(root, 'App', 'Binary.cs'), Buffer.from([0x63, 0x6c, 0x61, 0x73, 0x73, 0x20, 0xff, 0xfe, 0x80]));
+  fs.writeFileSync(path.join(root, 'App', 'Latin.cs'), Buffer.from('class Latin { string Era = "Bah\xe1\'\xed"; }\n', 'latin1'));
   if (process.platform !== 'win32') fs.symlinkSync(path.join(outside, 'Secret.cs'), path.join(root, 'App', 'Linked.cs'));
   const { facts } = extractFacts(root, { language: 'cs', config: loadConfig() });
   assert.deepEqual(schemaErrors('raw-facts', facts), []);
-  assert.deepEqual(facts.files.map(file => file.path), ['App/Binary.cs', 'App/Program.cs', 'Broken/B.cs', 'Cycle/One/One.cs', 'Cycle/Two/Two.cs', 'Dtd/A.cs', 'Pair/P.cs', 'User/U.cs']);
+  assert.deepEqual(facts.files.map(file => file.path), ['App/Binary.cs', 'App/Latin.cs', 'App/Program.cs', 'Broken/B.cs', 'Cycle/One/One.cs', 'Cycle/Two/Two.cs', 'Dtd/A.cs', 'Pair/P.cs', 'User/U.cs']);
   assert.ok(!JSON.stringify(facts).includes('Secret { public'), 'no text from outside the tree is in the facts');
   assert.deepEqual(facts.imports.filter(edge => edge.resolved).map(edge => `${edge.from} -> ${edge.to}`), ['Cycle/One/One.cs -> Cycle/Two/Two.cs', 'Cycle/Two/Two.cs -> Cycle/One/One.cs']);
   assert.deepEqual(facts.parse_errors.map(error => error.path), ['App/Binary.cs', 'Broken/B.cs']);

@@ -64,7 +64,10 @@ ProjectFile ReadProject(string path)
     foreach (var pattern in Items("Compile", "Remove").Where(p => p != "" && !p.Contains("$(")).Select(Slashes))
         try { removed.AddInclude(pattern); } catch (ArgumentException) { }   // a pattern the matcher refuses removes nothing
     return new(path, dir, name, frameworks, InTree("ProjectReference"), InTree("Compile"), packages, Property("ImplicitUsings") is "enable" or "true",
-        Test: Property("IsTestProject") is "true" || packages.Any(p => Regex.IsMatch(p, "^(Microsoft.NET.Test.Sdk|xunit|NUnit|MSTest|TUnit)", RegexOptions.IgnoreCase)) || Regex.IsMatch(name, @"(^|[._])Tests?$"),
+        // What the project says wins. Otherwise a test framework's own package or the name decides; a package that merely
+        // starts with a framework's name (an analyzer shared through Directory.Build.props) does not.
+        Test: Property("IsTestProject") is { } declared ? declared.Equals("true", StringComparison.OrdinalIgnoreCase)
+            : packages.Any(p => Regex.IsMatch(p, @"^(Microsoft\.NET\.Test\.Sdk|xunit|xunit\.core|xunit\.v3|NUnit|MSTest|MSTest\.TestFramework|TUnit)$", RegexOptions.IgnoreCase)) || Regex.IsMatch(name, @"(^|[._])Tests?$", RegexOptions.IgnoreCase),
         Symbols(frameworks), file => removed.Match("/" + dir, "/" + file).HasMatches);
 }
 // One target framework per project: the highest netN.M, else netstandard2.0, else the running runtime's.
@@ -221,7 +224,8 @@ bool LooksGenerated(string file) => Regex.IsMatch(file, @"\.(g|g\.i|generated|De
 var role = kept.ToDictionary(p => p.File, p => p.Generated || LooksGenerated(p.File) ? "generated" : p.Owner.Test ? "test" : "source");
 int Lines(string text) => text.Split('\n').Length - (text.EndsWith('\n') || text == "" ? 1 : 0);
 string Namespace(string file) => trees[file].GetRoot().DescendantNodes(n => n is not BaseTypeDeclarationSyntax).OfType<BaseNamespaceDeclarationSyntax>().FirstOrDefault()?.Name.ToString() ?? "";
-var errors = trees.Select(t => (t.Key, Error: t.Value.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error))).Where(t => t.Error is not null)
+// An #error directive is the author's message for a configuration this reading did not choose, not a syntax error.
+var errors = trees.Select(t => (t.Key, Error: t.Value.GetDiagnostics().FirstOrDefault(d => d.Severity == DiagnosticSeverity.Error && d.Id != "CS1029"))).Where(t => t.Error is not null)
     .Select(t => new { path = t.Key, message = $"{t.Error!.Id} line {t.Error.Location.GetLineSpan().StartLinePosition.Line + 1}: {t.Error.GetMessage()}" }).ToList();
 using var output = Console.OpenStandardOutput();   // bytes, so the console's code page cannot alter the JSON
 JsonSerializer.Serialize(output, new
